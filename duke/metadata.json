@@ -1,0 +1,6 @@
+{
+  "name": "DUKE Fashion",
+  "description": "Premium futuristic 3D animated fashion website for DUKE clothing brand, featuring luxury 3D product view capabilities and glassmorphism styling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
