@@ -1,0 +1,66 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+.idea/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+
+# The .vscode folder contains logs, per-project workspace settings,
+# local bindings, and visual studio code cache.
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Web related
+lib/generated_plugin_registrant.dart
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will automatically add this to its gitignore, so we
+# should too.
+/android/ai_face_attendance_android.iml
+
+# iOS related
+*.mode1v3
+*.mode2v3
+*.pbxuser
+*.perspectivev3
+**/ios/.symlinks/
+**/ios/Pods/
+**/ios/Runner.xcworkspace/xcuserdata/
+**/ios/Runner/xcuserdata/
+
+# macOS related
+**/macos/Flutter/ephemeral/
+**/macos/Runner.xcworkspace/xcuserdata/
+**/macos/Runner/xcuserdata/
+
+# Windows related
+**/windows/flutter/ephemeral/
+**/windows/flutter/ephemeral/.plugin_symlinks/
+
+# Linux related
+**/linux/flutter/ephemeral/
