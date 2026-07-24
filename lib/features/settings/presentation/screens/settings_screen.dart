@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:worker_ai/core/theme/app_theme.dart';
 import 'package:worker_ai/core/widgets/glass_card.dart';
+import 'package:worker_ai/core/providers/settings_provider.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Settings & Reports'),
@@ -52,6 +54,7 @@ class SettingsScreen extends StatelessWidget {
                     subtitle: 'Update factory name, logo, address',
                     icon: Icons.business,
                     color: AppTheme.primaryBlue,
+                    onTap: () => _showBusinessNameDialog(context, ref),
                   ),
                   const Divider(height: 1, indent: 64),
                   _buildSettingsTile(
@@ -111,6 +114,40 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  void _showBusinessNameDialog(BuildContext context, WidgetRef ref) {
+    final currentName = ref.read(businessSettingsProvider).valueOrNull ?? 'My Business';
+    final controller = TextEditingController(text: currentName);
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Edit Business Name'),
+          content: TextField(
+            controller: controller,
+            decoration: const InputDecoration(
+              labelText: 'Business Name',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                ref.read(businessSettingsProvider.notifier).updateBusinessName(controller.text);
+                Navigator.pop(context);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      }
+    );
+  }
+
   Widget _buildSectionTitle(BuildContext context, String title) {
     return Padding(
       padding: const EdgeInsets.only(left: 8.0),
@@ -124,7 +161,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingsTile(BuildContext context, {required String title, required String subtitle, required IconData icon, required Color color}) {
+  Widget _buildSettingsTile(BuildContext context, {required String title, required String subtitle, required IconData icon, required Color color, VoidCallback? onTap}) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       leading: Container(
@@ -138,7 +175,7 @@ class SettingsScreen extends StatelessWidget {
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
       trailing: const Icon(Icons.chevron_right, color: Colors.grey),
-      onTap: () {},
+      onTap: onTap,
     );
   }
 }
