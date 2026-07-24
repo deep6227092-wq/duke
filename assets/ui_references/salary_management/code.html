@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker AI - Salary Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-variant": "#d3e4fe",
+                        "outline": "#737686",
+                        "on-background": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5eeff",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#943700",
+                        "on-secondary-container": "#006f64",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#ffede6",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-tint": "#0053db",
+                        "primary-container": "#2563eb",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "secondary-container": "#6df5e1",
+                        "secondary-fixed": "#71f8e4",
+                        "secondary": "#006b5f",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary": "#004ac6",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-container": "#bc4800",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#00201c",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00174b",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-fixed-variant": "#005048"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+        }
+        .premium-glow {
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+        }
+        .transition-soft {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-blur {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- Top Navigation Anchor -->
+<nav class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of a female administrator with a confident smile, wearing a sharp navy blue suit in a bright, high-end office setting. The lighting is soft and flattering, reflecting a modern light-mode design language with subtle blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBafR_HlPbw8SqbIoRYxNCGK3izc1_agkzdpsPMw1tjKvOUoQwHx_58VW6GrpjHR1CvVOVobECS7DsAQ64Ri0po1_Ht8Ud_u23AjEky80eYV3b45R-qtNeRM-P-0qUXHBizcigQIXalBoeXAN1Gm-DR9KUCj8tVkrywrqXAOyCKmdu53fhjeDzRdGmKjxT8DXXkqkAuVYOf9TuCBenTQFQaUQwKtAq9Y39Bm5btRqAby1HAeJCspKwADeL3V0tS3nBm1n2yPEgjwGPt"/>
+</div>
+<span class="font-display-lg text-title-lg font-bold tracking-tight text-primary">Worker AI</span>
+</div>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Workers</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Attendance</a>
+<a class="font-label-md text-label-md text-primary font-bold" href="#">Payroll</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg pb-32">
+<!-- Dashboard Hero Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xl">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Salary Management</h1>
+<div class="flex items-center gap-sm bg-surface-container rounded-full p-1 w-fit">
+<button class="px-4 py-1.5 rounded-full text-label-md font-label-md bg-white shadow-sm text-primary transition-soft">Monthly</button>
+<button class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant hover:bg-white/50 transition-soft">Bi-Weekly</button>
+</div>
+</div>
+<div class="glass-card rounded-[22px] p-6 min-w-[280px] premium-glow flex items-center justify-between border-l-4 border-primary">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mb-1">Total Payout</p>
+<p class="font-headline-lg text-primary">$24,850.00</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-md mb-lg">
+<button class="bg-primary hover:bg-primary/90 text-white font-label-md text-label-md px-6 py-3 rounded-full flex items-center gap-2 transition-soft active:scale-95">
+<span class="material-symbols-outlined text-[20px]">description</span>
+                Generate All Salary Slips
+            </button>
+<button class="bg-transparent border border-secondary text-secondary hover:bg-secondary/5 font-label-md text-label-md px-6 py-3 rounded-full flex items-center gap-2 transition-soft active:scale-95">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                Export Excel
+            </button>
+<div class="flex-grow"></div>
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-12 pr-4 py-3 rounded-full border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white text-body-md" placeholder="Search workers..." type="text"/>
+</div>
+</div>
+<!-- Bento Grid / Salary Table -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Table Header -->
+<div class="hidden md:grid grid-cols-12 gap-gutter px-6 py-4 bg-surface-container/50 rounded-t-[22px] font-label-md text-on-surface-variant">
+<div class="col-span-4">WORKER NAME</div>
+<div class="col-span-2 text-right">NET SALARY</div>
+<div class="col-span-2 text-right">OVERTIME</div>
+<div class="col-span-2 text-right">DEDUCTIONS</div>
+<div class="col-span-2 text-right">ACTIONS</div>
+</div>
+<!-- List Item 1 -->
+<div class="glass-card rounded-[22px] md:rounded-none md:border-b-0 hover:bg-surface-container-low transition-soft">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-md md:gap-gutter p-6">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male construction technician wearing a high-visibility vest and safety helmet, smiling warmly. The background shows a clean, modern industrial facility with soft daylight filtering through. High contrast, sharp detail, professional lighting in a modern corporate blue palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYxJsmjf3IuVH6umQi7gTnOGr7Lm0HbsEmjbXtsTKwqiqGVLJkwDcr8MOhx2RG5EOUrV0Eb4ePeiT4RccRjWz2crWepXM_h1n6PJTTqoOQEvXr75ppX0xaCDH1QZ03uf8wz41g-9MZrZ6vWgQi6v_Fo1I0yVK57IgoY6mRbD0TS5ImFy1ok66DTEEsf6C3PbSHVI1ZWfyxX_KKwrdEnXCxrh1-_Y3WSgFIT_mnK18KwzVdNwXGc-ZZ-rP5_Wt6Lrhve7Pp0tmra907"/>
+</div>
+<div>
+<p class="font-title-lg text-[16px] font-semibold text-on-surface">Alex Rivera</p>
+<p class="text-body-md text-on-surface-variant">Senior Field Tech</p>
+</div>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Net:</span>
+<p class="font-title-lg text-[18px] font-bold text-primary">$3,420.00</p>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Bonus:</span>
+<p class="text-body-md text-secondary-fixed-dim bg-secondary/10 px-2 py-0.5 rounded-full font-medium">+$450.00</p>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Ded:</span>
+<p class="text-body-md text-error bg-error-container/50 px-2 py-0.5 rounded-full font-medium">-$120.00</p>
+</div>
+<div class="col-span-2 flex justify-end">
+<button class="flex items-center gap-1.5 text-primary font-label-md hover:underline transition-soft px-4 py-2 rounded-lg hover:bg-primary/5" onclick="openSlipModal()">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            View Slip
+                        </button>
+</div>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="glass-card rounded-[22px] md:rounded-none md:border-b-0 hover:bg-surface-container-low transition-soft">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-md md:gap-gutter p-6">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A portrait of a female software engineer working in an automated warehouse environment, wearing a sleek headset and professional smart-casual attire. The background is a high-tech facility with glowing blue interface lights and organized machinery. Professional, futuristic corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl7OFfCJEiC-TOzMyWIhlWDxZ0j6VuIeer5iR5QRUI-lQW-Cn4BbSBqyau7JCH9yOksKSRreFja6dkmu_ivCyYuD5D-pcfsSel-aGZ_PS8wQJASNdtOFHvsme4vejXncYg5SeRQu5vaMfSE_xbJZmMGLT9w_gRyJZMf_7xj4q-n-4eY5ghuQevaEnhms8a0PbAtpys9fSjyubWpLxgPtb3hzJjzyn6Um-NOwV-mX6XXmARIqOSXTcdqF4bVGyhbxXj85bfqYv-V4dg"/>
+</div>
+<div>
+<p class="font-title-lg text-[16px] font-semibold text-on-surface">Sarah Chen</p>
+<p class="text-body-md text-on-surface-variant">Logistics Analyst</p>
+</div>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Net:</span>
+<p class="font-title-lg text-[18px] font-bold text-primary">$4,100.00</p>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Bonus:</span>
+<p class="text-body-md text-secondary-fixed-dim bg-secondary/10 px-2 py-0.5 rounded-full font-medium">+$120.00</p>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Ded:</span>
+<p class="text-body-md text-error bg-error-container/50 px-2 py-0.5 rounded-full font-medium">-$85.00</p>
+</div>
+<div class="col-span-2 flex justify-end">
+<button class="flex items-center gap-1.5 text-primary font-label-md hover:underline transition-soft px-4 py-2 rounded-lg hover:bg-primary/5" onclick="openSlipModal()">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            View Slip
+                        </button>
+</div>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="glass-card rounded-[22px] md:rounded-none md:rounded-b-[22px] hover:bg-surface-container-low transition-soft">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-md md:gap-gutter p-6">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A portrait of a senior operations manager, a middle-aged man with graying hair and glasses, looking thoughtful and authoritative. He is in a clean, brightly lit boardroom. The image has a sharp, premium aesthetic, using a soft blue and white color palette typical of modern enterprise software visuals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo7ePjFGt8haCKT_dUeui-it28VkaDoiJrXAG76rIUYekpUoLgoRFwDdHGHOe9YSdqDFOojnsL6-PSgAAJ4nrsujrQ1tqa7jWLFA9vyZxOFujVA4zydJj8bBA7BiHb_V5VqLhHvKmrT1kdYxCTd7jGCOMRWrZoBwxd8ROX8ofdGpbYHPkJw6bx2Z3c3z1A4Rs8qYHNM-Ls_Pd2LrfmOnyWJaX-wHzIPnHfhz4HpWe6Zl2s80-LEDJ1NtDcWIGQEukPvPMW6ww6Vl35"/>
+</div>
+<div>
+<p class="font-title-lg text-[16px] font-semibold text-on-surface">Marcus Thorne</p>
+<p class="text-body-md text-on-surface-variant">Fleet Supervisor</p>
+</div>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Net:</span>
+<p class="font-title-lg text-[18px] font-bold text-primary">$5,250.00</p>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Bonus:</span>
+<p class="text-body-md text-secondary-fixed-dim bg-secondary/10 px-2 py-0.5 rounded-full font-medium">+$0.00</p>
+</div>
+<div class="col-span-2 flex md:justify-end items-center gap-2">
+<span class="md:hidden text-label-md text-on-surface-variant font-bold">Ded:</span>
+<p class="text-body-md text-error bg-error-container/50 px-2 py-0.5 rounded-full font-medium">-$500.00</p>
+</div>
+<div class="col-span-2 flex justify-end">
+<button class="flex items-center gap-1.5 text-primary font-label-md hover:underline transition-soft px-4 py-2 rounded-lg hover:bg-primary/5" onclick="openSlipModal()">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            View Slip
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Slip Preview Modal (Initially Hidden) -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4" id="slipModal">
+<div class="absolute inset-0 bg-on-surface/40 modal-blur" onclick="closeSlipModal()"></div>
+<div class="relative bg-white w-full max-w-2xl rounded-[32px] shadow-2xl overflow-hidden scale-90 opacity-0 transition-all duration-300 ease-out" id="modalContent">
+<!-- Modal Header -->
+<div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">receipt_long</span>
+<h3 class="font-headline-lg text-[22px] text-on-surface">Salary Slip Preview</h3>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-soft" onclick="closeSlipModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body (The Premium Slip Design) -->
+<div class="p-lg overflow-y-auto max-h-[618px]">
+<div class="border border-outline-variant/50 rounded-xl p-xl bg-surface-container-lowest flex flex-col gap-lg">
+<!-- Slip Brand Header -->
+<div class="flex justify-between items-start">
+<div>
+<p class="font-display-lg text-title-lg font-bold text-primary">Worker AI</p>
+<p class="text-label-md text-on-surface-variant">Human Capital Intelligence</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-on-surface-variant uppercase">Period</p>
+<p class="font-title-lg text-[18px] font-semibold text-on-surface">October 2023</p>
+</div>
+</div>
+<!-- Worker Brief -->
+<div class="grid grid-cols-2 gap-lg py-6 border-y border-dashed border-outline-variant">
+<div>
+<p class="text-label-md text-outline uppercase font-bold mb-1">Employee Details</p>
+<p class="text-body-lg font-semibold text-on-surface">Alex Rivera</p>
+<p class="text-body-md text-on-surface-variant">Emp ID: #AI-09432</p>
+</div>
+<div class="text-right">
+<p class="text-label-md text-outline uppercase font-bold mb-1">Status</p>
+<div class="flex items-center justify-end gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<p class="text-label-md font-semibold">Processed</p>
+</div>
+</div>
+</div>
+<!-- Financial Breakdown -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<p class="text-body-md text-on-surface">Base Salary</p>
+<p class="font-title-lg text-[16px] font-bold text-on-surface">$3,090.00</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-body-md text-on-surface">Overtime (12.5 hrs)</p>
+<p class="font-title-lg text-[16px] font-bold text-secondary">+$450.00</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-body-md text-on-surface">Health &amp; Benefits</p>
+<p class="font-title-lg text-[16px] font-bold text-on-surface">-$120.00</p>
+</div>
+</div>
+<!-- Final Total -->
+<div class="mt-xl p-6 bg-primary/5 rounded-2xl flex justify-between items-center border border-primary/20">
+<p class="font-headline-lg text-[20px] text-on-surface">Net Payout</p>
+<p class="font-display-lg text-[28px] font-bold text-primary">$3,420.00</p>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-6 flex justify-end gap-md bg-surface-container-low">
+<button class="bg-transparent border border-outline-variant px-6 py-2.5 rounded-full text-label-md font-label-md hover:bg-white transition-soft">
+                    Share
+                </button>
+<button class="bg-primary text-white px-8 py-2.5 rounded-full text-label-md font-label-md flex items-center gap-2 hover:bg-primary/90 transition-soft">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Download PDF
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 backdrop-blur-2xl border-t border-white/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Workers</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/40 text-on-primary-container rounded-full px-5 py-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        function openSlipModal() {
+            const modal = document.getElementById('slipModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeSlipModal() {
+            const modal = document.getElementById('slipModal');
+            const content = document.getElementById('modalContent');
+            content.classList.add('scale-90', 'opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Add active interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

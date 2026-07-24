@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker AI - Welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#d3e4fe",
+                    "outline": "#737686",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#943700",
+                    "on-secondary-container": "#006f64",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-tint": "#0053db",
+                    "primary-container": "#2563eb",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-container": "#6df5e1",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary": "#004ac6",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-container": "#bc4800",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed-variant": "#005048"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.95; }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .pulse-animation {
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+        .loading-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .loading-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.2), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        .glass-background {
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.05), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(20, 184, 166, 0.05), transparent 40%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center overflow-hidden font-body-md glass-background">
+<!-- Splash Content Wrapper -->
+<main class="relative z-10 flex flex-col items-center w-full max-w-md px-margin-mobile text-center">
+<!-- Animated Logo Container -->
+<div class="relative mb-lg group">
+<!-- Glow Effect behind logo -->
+<div class="absolute inset-0 bg-primary/10 blur-3xl rounded-full scale-150 animate-pulse"></div>
+<div class="pulse-animation relative flex items-center justify-center">
+<img alt="Worker AI Logo" class="w-48 h-48 md:w-64 md:h-64 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv6UnOPMnct9dWb1l17kK5-WMg2HIpJZneUDr8Zby4UV8_bpB7_MS8-UpXDT43QYcwtNBd0XtKe-ewKL5qrlfyKpEJ-nR1vD_4BGoUJKITkc4NSnxBeulMwce1qVu9dhBkw_LWAX3TJGycCynj3wOFsSf0u2695oQs0HQGB37LNBbxtYBd_q0N46bSqFU7SCjdRh6hW0R6yKG5FW4f4QdEvELAKKirNzHiMzQGmvLtAtxi9O7hzNBz4emzS6qNpyjYSFi2kb7Hn2Bt"/>
+</div>
+</div>
+<!-- Identity Section -->
+<div class="space-y-sm mb-xl">
+<h1 class="font-display-lg text-primary tracking-tighter leading-none">
+                WORKER AI
+            </h1>
+<p class="font-title-lg text-on-surface-variant font-medium opacity-80">
+                The Silent Orchestrator
+            </p>
+</div>
+<!-- Interactive Loading Status -->
+<div class="w-full max-w-xs space-y-md">
+<div class="flex items-center justify-between px-xs">
+<span class="font-label-md text-primary uppercase tracking-widest transition-opacity duration-300" id="loading-text">Initializing Engine</span>
+<span class="font-label-md text-on-surface-variant" id="loading-percent">0%</span>
+</div>
+<!-- Progress Bar -->
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden border border-outline-variant/10">
+<div class="h-full bg-primary transition-all duration-300 ease-out loading-shimmer" id="progress-bar" style="width: 0%"></div>
+</div>
+</div>
+</main>
+<!-- Footer Branding -->
+<footer class="fixed bottom-xl w-full flex flex-col items-center gap-sm">
+<div class="flex items-center gap-xs text-on-surface-variant/60 font-label-md">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="tracking-wider">POWERED BY OFFLINE ML</span>
+</div>
+<!-- Subtle Interactive Hint -->
+<div class="h-1 w-12 bg-outline-variant/20 rounded-full mt-md"></div>
+</footer>
+<!-- Atmosphere / Micro-interactions -->
+<div class="fixed inset-0 pointer-events-none opacity-20" id="atmospheric-particles"></div>
+<script>
+        // Loading Simulation
+        const loadingTexts = [
+            "Initializing Engine",
+            "Encrypting Channels",
+            "Synchronizing Workforce",
+            "Optimizing Core ML",
+            "Finalizing Security Layers"
+        ];
+
+        let progress = 0;
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('loading-percent');
+        const loadingStatus = document.getElementById('loading-text');
+
+        const updateLoading = () => {
+            if (progress < 100) {
+                progress += Math.random() * 3;
+                if (progress > 100) progress = 100;
+
+                progressBar.style.width = `${progress}%`;
+                progressPercent.innerText = `${Math.floor(progress)}%`;
+
+                // Cycle status text
+                const textIndex = Math.floor((progress / 100) * loadingTexts.length);
+                if (loadingStatus.innerText !== loadingTexts[textIndex] && textIndex < loadingTexts.length) {
+                    loadingStatus.classList.add('opacity-0');
+                    setTimeout(() => {
+                        loadingStatus.innerText = loadingTexts[textIndex];
+                        loadingStatus.classList.remove('opacity-0');
+                    }, 300);
+                }
+
+                requestAnimationFrame(() => {
+                    setTimeout(updateLoading, 50 + Math.random() * 100);
+                });
+            } else {
+                // Complete state
+                loadingStatus.innerText = "Systems Ready";
+                progressBar.classList.remove('loading-shimmer');
+                progressBar.classList.add('bg-secondary');
+
+                // Simulate transition after completion
+                setTimeout(() => {
+                    document.body.style.transition = 'opacity 1s ease';
+                    document.body.style.opacity = '0.9';
+                }, 800);
+            }
+        };
+
+        // Subtle Particle Background Interaction
+        function createParticles() {
+            const container = document.getElementById('atmospheric-particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'absolute bg-primary rounded-full blur-[1px]';
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.opacity = Math.random() * 0.5;
+
+                // Simple float animation
+                particle.animate([
+                    { transform: 'translate(0, 0)' },
+                    { transform: `translate(${Math.random() * 50 - 25}px, ${Math.random() * 50 - 25}px)` }
+                ], {
+                    duration: 3000 + Math.random() * 4000,
+                    iterations: Infinity,
+                    direction: 'alternate',
+                    easing: 'ease-in-out'
+                });
+
+                container.appendChild(particle);
+            }
+        }
+
+        window.onload = () => {
+            createParticles();
+            setTimeout(updateLoading, 500);
+        };
+    </script>
+</body></html>

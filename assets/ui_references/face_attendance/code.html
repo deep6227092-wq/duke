@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker AI - Offline Attendance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#d3e4fe",
+                    "outline": "#737686",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#943700",
+                    "on-secondary-container": "#006f64",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-tint": "#0053db",
+                    "primary-container": "#2563eb",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-container": "#6df5e1",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary": "#004ac6",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-container": "#bc4800",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed-variant": "#005048"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #2563EB, transparent);
+            box-shadow: 0 0 15px #2563EB;
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .corner-focus {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #2563EB;
+            opacity: 0.8;
+        }
+
+        .pulse-soft {
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .success-overlay {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            height: 12px;
+            background-color: #2563EB;
+            border-radius: 99px;
+            animation: wave 1.2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden flex flex-col">
+<!-- TopAppBar from JSON Prediction -->
+<header class="flex items-center justify-between px-margin-mobile h-16 w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim overflow-hidden flex items-center justify-center border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a corporate administrator, looking directly at the camera with a friendly and authoritative expression. The lighting is bright and clean, characteristic of a high-end enterprise software interface. The background is a soft, out-of-focus modern office environment with hints of primary blue accents, maintaining the 'Silent Orchestrator' brand persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLCFNO9OqHJcklm4HHNZadbSWCD7pb7XPhzEAWqM8-okTx7Bp5-8_uHBEX7m46AzUXQ6worZd3ckaF3LUYs3qPW7-g529CwgQWQ101y3kD2r9YBtskZjqLkC2LybqWukSlgKUYA6WvC24wOfQtf_p_Oq9J_aQ6CI-mXuhFfzwkfJ0j_zU7u7yoUb1O4IAXWpgWt9EVDWdcqtgnvqOLHsWaTVlxK3Oce4dsvf2Oq8XRxXJKpmYKUP96dPJGPPMwiVABDux3RivP16N1"/>
+</div>
+<span class="font-display-lg text-title-lg font-bold tracking-tight text-primary">Worker AI</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<span class="text-on-surface-variant font-label-md cursor-pointer hover:bg-primary/10 transition-colors px-3 py-1 rounded-full">Dashboard</span>
+<span class="text-on-surface-variant font-label-md cursor-pointer hover:bg-primary/10 transition-colors px-3 py-1 rounded-full">Workers</span>
+<span class="text-primary font-bold font-label-md bg-primary-container/20 px-3 py-1 rounded-full">Attendance</span>
+</div>
+<button class="p-2 rounded-full hover:bg-primary/10 transition-colors active:scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row p-margin-mobile md:p-margin-desktop gap-gutter relative">
+<!-- Camera Preview Section -->
+<section class="flex-1 relative rounded-[22px] overflow-hidden bg-on-surface shadow-2xl border border-outline-variant/30 flex items-center justify-center">
+<!-- Real-time Camera Feed Placeholder -->
+<div class="absolute inset-0 w-full h-full bg-slate-900">
+<img class="w-full h-full object-cover opacity-60" data-alt="A high-resolution, sharp perspective of a modern office hallway captured from a fixed security camera angle. The lighting is cool-toned and professional, showcasing glass partitions and sleek industrial design. The image is slightly darkened to serve as a background for a UI overlay, maintaining a sense of high-tech security and surveillance sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt_xivZS-y6s8JloDvUzXEpTUzzIifZaZyi2BVWKtGgzg0zomvHCJ4SwPt4lj3MN5XosF9XwzOOgC9Tmd7y91VOjzgpYqHt26TaxGrhXuytp1bh0tXgAWltxyi_3swab3CWpD4DNg82xUaQLfqObkHkIqJj5IKuPV01oOH244b-j35EOMaPgWKb8Kz4hMm4UXyJt_rRs-ECO9p6VTN9kfrNmIXRdKyPFDRx1ASBQprdUsbe05paIZ9aigTHyVqQKemEkdPC0_eLAgi"/>
+</div>
+<!-- Scanning Overlay Layer -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative w-72 h-72 md:w-96 md:h-96">
+<!-- Corners -->
+<div class="corner-focus top-0 left-0 border-r-0 border-b-0 rounded-tl-xl"></div>
+<div class="corner-focus top-0 right-0 border-l-0 border-b-0 rounded-tr-xl"></div>
+<div class="corner-focus bottom-0 left-0 border-r-0 border-t-0 rounded-bl-xl"></div>
+<div class="corner-focus bottom-0 right-0 border-l-0 border-t-0 rounded-br-xl"></div>
+<!-- Scanning Line -->
+<div class="scan-line"></div>
+<!-- Confidence Circle UI -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
+<div class="glass-panel px-4 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim pulse-soft"></span>
+<span class="text-white font-label-md tracking-wider">AI PRECISION: 98.4%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Status Indicator Floating Panel -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md">
+<div class="glass-panel p-6 rounded-[22px] flex items-center gap-4 border-white/10 transition-all duration-500" id="scanning-status">
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin"></div>
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-primary text-xl">drafts</span>
+</div>
+<div>
+<h2 class="text-white font-title-lg font-semibold">Scanning...</h2>
+<p class="text-white/70 font-body-md">Please align your face with the guides</p>
+</div>
+</div>
+<!-- Success State (Hidden by default, triggered by JS) -->
+<div class="hidden success-overlay glass-panel p-6 rounded-[22px] flex items-center gap-4 bg-emerald-500/20 border-emerald-400/30" id="success-status">
+<div class="w-14 h-14 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/40">
+<span class="material-symbols-outlined text-3xl font-bold">check</span>
+</div>
+<div>
+<h2 class="text-white font-headline-lg-mobile font-bold">Success!</h2>
+<p class="text-white/80 font-body-lg">Check-in recorded: Marcus Chen</p>
+</div>
+<div class="ml-auto bg-white/10 px-3 py-1 rounded-lg">
+<span class="text-white/90 font-label-md">08:42 AM</span>
+</div>
+</div>
+</div>
+<!-- Voice Feedback Indicator -->
+<div class="absolute top-8 right-8 glass-panel px-4 py-2 rounded-full flex items-center gap-3">
+<div class="voice-wave">
+<div class="wave-bar" style="animation-delay: 0s"></div>
+<div class="wave-bar" style="animation-delay: 0.2s"></div>
+<div class="wave-bar" style="animation-delay: 0.4s"></div>
+<div class="wave-bar" style="animation-delay: 0.1s"></div>
+</div>
+<span class="text-white font-label-md">Voice Feedback ON</span>
+</div>
+</section>
+<!-- Sidebar Info Section (Desktop) / Bottom Sheet (Mobile) -->
+<aside class="w-full md:w-80 flex flex-col gap-lg">
+<div class="bg-surface-container p-lg rounded-[22px] border border-outline-variant/30">
+<h3 class="text-primary font-title-lg font-bold mb-md">Shift Overview</h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center pb-sm border-b border-outline-variant/20">
+<span class="text-on-surface-variant font-body-md">Current Shift</span>
+<span class="font-bold">Morning (A)</span>
+</div>
+<div class="flex justify-between items-center pb-sm border-b border-outline-variant/20">
+<span class="text-on-surface-variant font-body-md">Expected</span>
+<span class="font-bold">120 Workers</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-body-md">On-site Now</span>
+<span class="text-primary font-bold">84 Recorded</span>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low p-lg rounded-[22px] border border-outline-variant/20">
+<h3 class="text-on-surface font-title-lg font-bold mb-md">Recent Logs</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-2 hover:bg-white/50 rounded-xl transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A small circular avatar portrait of an industrial worker wearing a high-visibility vest and safety goggles. The background is a clean industrial setting. The image is sharp and optimized for a list item in a modern UI dashboard, following the blue and neutral color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM-sLtba0O6ccPZEx0NELQ51-ZqmgAU5-pqkO6RBS2BFmACDl_jvwA7rVNhJYwlYPy3hwzq0xxrqoStOoI_JppscPHv6ik4VyCoEsdcXEmVHEiRhF4wTfGAE7UmPwdhUqLhEIxAlQKYOwYY1jbHFvSX_fmtKas9EHsru4Kwvc2KyggjF0yrTrzRxLq2PkxTSC_0peMHFeEPFatdZFKNYU_5a5KWsktgjkCJweo5vvpJQfbwvCyYqxB5sspsjIituPJPr0Q43XEUCn5"/>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Elena Rodriguez</p>
+<p class="text-xs text-outline">Production Line B</p>
+</div>
+<span class="text-xs font-bold text-secondary">08:39 AM</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-white/50 rounded-xl transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A headshot of a senior engineer with a thoughtful expression, set against a blurred technical workspace with digital monitors. The style is professional and consistent with a high-stakes enterprise environment. Lighting is soft and focuses on facial details to emphasize the biometric scanning theme of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRIlvWEFY5Zm9CdhxHTa82fO1Uh3NLpIfhn4XttDsMoXNt6kQd4N3H6DeHoUVRzF3e1db0gxPijMJ1yy8x7duRgSY61Bp-rbBtqNo2Eb6jCkHDQp-56gH9RqjcP92TeYMfEAuHb87d6ZkUFaUo_8B7S0gFsTmDOi4pakBr1B0AfhrbHCZHt6XknETOKi89yWX184HtBBAUbf9RMsZkIxf7Wgg63jnYYYwddwxcZz0joyepLuB6M__dKGyjvyZPGWjp2oW30OoRCvM2"/>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Samuel Thorne</p>
+<p class="text-xs text-outline">Engineering</p>
+</div>
+<span class="text-xs font-bold text-secondary">08:35 AM</span>
+</div>
+</div>
+<button class="w-full mt-6 py-3 px-4 border border-secondary text-secondary font-bold rounded-full hover:bg-secondary/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span>
+                    View Full Log
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar from JSON Prediction (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 backdrop-blur-2xl border-t border-white/10 rounded-t-xl shadow-[0px_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Workers</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container/40 text-on-primary-container rounded-full px-5 py-1 transition-all duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">drafts</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction simulation for face recognition
+        document.addEventListener('DOMContentLoaded', () => {
+            const scanningStatus = document.getElementById('scanning-status');
+            const successStatus = document.getElementById('success-status');
+
+            // Simulate a successful recognition after 5 seconds
+            setTimeout(() => {
+                scanningStatus.classList.add('opacity-0', 'scale-95');
+
+                setTimeout(() => {
+                    scanningStatus.classList.add('hidden');
+                    successStatus.classList.remove('hidden');
+                    successStatus.classList.add('flex');
+
+                    // Reset back to scanning after 4 seconds of success display
+                    setTimeout(() => {
+                        successStatus.classList.add('opacity-0', 'scale-95');
+                        setTimeout(() => {
+                            successStatus.classList.add('hidden');
+                            successStatus.classList.remove('flex', 'opacity-0', 'scale-95');
+                            scanningStatus.classList.remove('hidden', 'opacity-0', 'scale-95');
+                        }, 400);
+                    }, 4000);
+                }, 300);
+            }, 5000);
+        });
+
+        // Toggle dark mode function for demonstration
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+</body></html>

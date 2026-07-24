@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker Details | Worker AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#d3e4fe",
+                    "outline": "#737686",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#943700",
+                    "on-secondary-container": "#006f64",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-tint": "#0053db",
+                    "primary-container": "#2563eb",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-container": "#6df5e1",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary": "#004ac6",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-container": "#bc4800",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed-variant": "#005048"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 22px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .glass-surface {
+            background: linear-gradient(135deg, rgba(248, 249, 255, 0.95) 0%, rgba(229, 238, 255, 0.9) 100%);
+        }
+
+        .active-scale:active {
+            transform: scale(0.96);
+            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dot-matrix {
+            background-image: radial-gradient(circle at 1px 1px, #2563eb11 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-white dot-matrix">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile h-16 w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant active-scale">arrow_back</button>
+<span class="font-display-lg text-title-lg font-bold tracking-tight text-primary">Worker AI</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary p-2 rounded-full hover:bg-primary/10 transition-colors active-scale">notifications</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container/30 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Professional high-definition studio portrait of a corporate administrator in a sleek modern office. The subject is wearing a navy blue blazer, exuding confidence and authority. The lighting is soft and directional, highlighting the contours of the face against a clean, blurred minimalist background in shades of primary blue and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMeL-CP1U1o8U4K2vEpG2ke4SNv0NMg9SNYGaEFztRztonMxKPct01gWzK9CUAaQokUZzEQeQLfq5jcaEpnBOgUCW5-t6-sdNWb2DVWBIRznYSG0IYaw5a17S63JIsmdOgiiAd4HvGOUTwcQsqOKeex845LakKna6unofJq9rQh338f5iv-1Qa1gXcFlkeRthIiOR8-O8i7dQsOVIfhKY4vv-ga72CeVm823qthiZ7pkk0BXgJkXQ_WIXXkEi6DbgNfSqMGZ6APXhl"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile py-lg md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-32">
+<!-- Profile Header Section -->
+<section class="lg:col-span-12">
+<div class="glass-card p-lg flex flex-col md:flex-row items-center md:items-start gap-lg relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative">
+<div class="w-32 h-32 md:w-48 md:h-48 rounded-[22px] overflow-hidden border-4 border-white shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Highly detailed close-up portrait of a skilled industrial worker wearing a premium blue safety uniform and a focused expression. The lighting is crisp and modern, featuring cool cyan rim-lighting that emphasizes professional competence. The background is a clean, technologically advanced warehouse environment with subtle glassmorphic blurs and primary blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyKx8vaaJPVIOWwYVstVEKIPOteQdD3ZQCvA_M2E-oIyYaeHW0tHwYSgRw40xmVW4X_KmBrkfZnw6zVHcb-zPolX6l7o1TMre6xaijIPBl2QR0HDaay7jvvDStU8Qq3AnhZS6_NHRuJGcg7XOPQ1i7jfcBtUTgy3ltZQ78ruK97LKZvEG_ySTD8dlgMEv01BPMH2wnm87pQOBdmhGESQlXaEb8VIhaGqhV2vNHCMPk40uwppYoN49kdUnbOSBb8GwKMGQHmfmubXKs"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-md font-bold shadow-sm border border-white/50">
+                        ACTIVE
+                    </div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Rajesh Kumar Sharma</h1>
+<p class="text-primary font-medium text-body-lg mb-2">Senior Logistics Supervisor</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-full text-label-md text-on-surface-variant border border-outline-variant/30">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+                            WAI-2024-8842
+                        </span>
+<span class="flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-full text-label-md text-on-surface-variant border border-outline-variant/30">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+                            Supply Chain Dept.
+                        </span>
+</div>
+<div class="mt-lg flex flex-wrap justify-center md:justify-start gap-3">
+<button class="bg-primary text-white px-6 py-2.5 rounded-full text-body-md font-semibold hover:opacity-90 active-scale transition-all flex items-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                            Edit Profile
+                        </button>
+<button class="border-2 border-secondary text-secondary px-6 py-2 rounded-full text-body-md font-semibold hover:bg-secondary/5 active-scale transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">face_retouching_natural</span>
+                            Retrain Face
+                        </button>
+<button class="glass-card !bg-white/40 border-none px-6 py-2.5 rounded-full text-body-md font-semibold hover:bg-white/60 active-scale transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">id_card</span>
+                            Generate ID Card
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Section: Face Enrollment & Attendance -->
+<aside class="lg:col-span-4 space-y-gutter">
+<!-- Face Enrollment Status -->
+<div class="glass-card p-lg bg-primary-container text-on-primary-container relative overflow-hidden group">
+<div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-title-lg text-title-lg font-bold">Face Enrollment</h3>
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div class="flex items-end gap-2 mb-4">
+<span class="text-4xl font-extrabold tracking-tighter">10/10</span>
+<span class="text-sm font-medium mb-1 opacity-80 uppercase tracking-wider">Angles Registered</span>
+</div>
+<div class="h-2 w-full bg-white/20 rounded-full overflow-hidden mb-2">
+<div class="h-full bg-secondary-container w-full rounded-full"></div>
+</div>
+<p class="text-body-md opacity-90 leading-relaxed">System confidence: 99.8%. Facial recognition biometrics optimized for varied lighting conditions.</p>
+</div>
+<!-- Recent Attendance Compact List -->
+<div class="glass-card p-lg">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-title-lg text-on-surface font-bold">Recent Activity</h3>
+<button class="text-primary text-label-md font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-surface rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all">
+<div class="w-10 h-10 rounded-lg bg-green-100 text-green-700 flex items-center justify-center">
+<span class="material-symbols-outlined">login</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-semibold text-body-md">Check-in</p>
+<p class="text-on-surface-variant text-label-md">Today, 08:52 AM</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">verified</span>
+</div>
+<div class="flex items-center gap-4 p-3 bg-surface rounded-xl border border-outline-variant/10">
+<div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+<span class="material-symbols-outlined">logout</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-semibold text-body-md">Check-out</p>
+<p class="text-on-surface-variant text-label-md">Yesterday, 06:15 PM</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">verified</span>
+</div>
+<div class="flex items-center gap-4 p-3 bg-surface rounded-xl border border-outline-variant/10">
+<div class="w-10 h-10 rounded-lg bg-green-100 text-green-700 flex items-center justify-center">
+<span class="material-symbols-outlined">login</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-semibold text-body-md">Check-in</p>
+<p class="text-on-surface-variant text-label-md">Yesterday, 09:02 AM</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">verified</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Info Sections -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Personal Info Card -->
+<div class="glass-card p-lg">
+<div class="flex items-center gap-3 mb-lg">
+<div class="p-2 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<h3 class="font-title-lg text-on-surface font-bold">Personal Information</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Phone Number</p>
+<p class="text-body-lg font-medium text-on-surface flex items-center gap-2">
+                            +91 98765 43210
+                            <span class="material-symbols-outlined text-green-600 text-[16px]">check_circle</span>
+</p>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Aadhaar Number</p>
+<p class="text-body-lg font-medium text-on-surface">XXXX-XXXX-9821</p>
+</div>
+<div class="md:col-span-2">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Residential Address</p>
+<p class="text-body-lg font-medium text-on-surface leading-relaxed">House No 42, Green Valley Apartments, Sector 15, Gurgaon, Haryana - 122001</p>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Blood Group</p>
+<span class="inline-flex items-center px-3 py-1 bg-red-50 text-red-700 rounded-lg font-bold border border-red-100">
+                            O Positive (O+)
+                        </span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Emergency Contact</p>
+<p class="text-body-lg font-medium text-on-surface">Priya Sharma (Spouse)</p>
+</div>
+</div>
+</div>
+<!-- Employment Details Card -->
+<div class="glass-card p-lg">
+<div class="flex items-center gap-3 mb-lg">
+<div class="p-2 bg-secondary/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary">work</span>
+</div>
+<h3 class="font-title-lg text-on-surface font-bold">Employment Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/10">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Department</p>
+<p class="text-body-lg font-bold text-on-surface">Operations</p>
+</div>
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/10">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Monthly Salary</p>
+<p class="text-body-lg font-bold text-primary">₹ 42,500.00</p>
+</div>
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/10">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Joining Date</p>
+<p class="text-body-lg font-bold text-on-surface">15 May, 2021</p>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/10 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide mb-1">Reporting Manager</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-[12px]">VS</div>
+<p class="text-body-md font-medium">Vikram Singh (Head of Supply)</p>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<button class="flex items-center gap-2 text-primary font-bold text-label-md hover:bg-primary/5 px-4 py-2 rounded-full transition-all active-scale">
+                            DOWNLOAD CONTRACT
+                            <span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-2xl border-t border-white/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl flex justify-around items-center px-4 pb-4 pt-2 md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container/40 text-on-primary-container rounded-full px-5 py-1 transition-all duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Workers</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">drafts</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('.active-scale').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.94)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Atmospheric parallax on glass cards (subtle)
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                    card.style.transform = `translateY(${y * 4}px) translateX(${x * 4}px)`;
+                    card.style.transition = 'transform 0.1s linear';
+                } else {
+                    card.style.transform = 'translateY(0) translateX(0)';
+                }
+            });
+        });
+    </script>
+</body></html>

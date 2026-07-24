@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker AI - Personnel Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#d3e4fe",
+                    "outline": "#737686",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#943700",
+                    "on-secondary-container": "#006f64",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-tint": "#0053db",
+                    "primary-container": "#2563eb",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-container": "#6df5e1",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary": "#004ac6",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-container": "#bc4800",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed-variant": "#005048"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "22px": "22px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .swipe-container {
+            touch-action: pan-x;
+        }
+        .bg-mesh {
+            background: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.05) 0px, transparent 50%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #c3c6d7; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col bg-mesh">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full sticky top-0 z-50 bg-surface/80 dark:bg-on-surface/10 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a senior operations manager in a high-tech corporate environment. The lighting is crisp and soft, emphasizing authority and competence. The background is a blurred modern office with glass partitions and cool blue tones, matching the enterprise UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5ycZGNeg3AOSTW2hMOwMHs_sn3lw5WhWA848xGqiJimGj-MLlDZmRdS7MvzqdxoWJ1A-VkzHB2XxbyokBUsuBqtAEJz8DnPEwUtU23O2SLyvJMMrUMdPl5jFzmmVH3fuhemPCckRPdh3c-4S9l1X25at_p8RWN0X7vfi2GOAA3sk5TTOHKqSsf4n_5KGSfNdPw2BXEkPsABVdCYVcl7BnLv7JMr121F7uVsf2zM6Mw3hC38aSxZmi94XYxefTZ35gJf6HHCl8KZgv"/>
+</div>
+<span class="font-display-lg text-title-lg font-bold tracking-tight text-primary">Worker AI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 rounded-full hover:bg-primary/10 transition-colors active:scale-95">notifications</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pb-24 md:pb-8 pt-4 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto w-full">
+<!-- Search & Filter Bar -->
+<section class="mb-lg space-y-4">
+<div class="flex items-center gap-3">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-none rounded-22px focus:ring-2 focus:ring-primary/50 text-body-lg placeholder:text-outline/60" placeholder="Search by name or ID..." type="text"/>
+</div>
+<button class="glass-card p-3 rounded-22px flex items-center justify-center text-primary border border-primary/10 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<!-- Quick Chips for Filters -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="bg-primary text-white px-4 py-1.5 rounded-full text-label-md font-label-md whitespace-nowrap">All Workers</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-1.5 rounded-full text-label-md font-label-md whitespace-nowrap">Engineering</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-1.5 rounded-full text-label-md font-label-md whitespace-nowrap">Operations</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-1.5 rounded-full text-label-md font-label-md whitespace-nowrap">Marketing</button>
+</div>
+</section>
+<!-- Worker List Section -->
+<section class="space-y-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Active Workforce</h2>
+<!-- Worker Card 1 -->
+<div class="group relative overflow-hidden glass-card rounded-22px swipe-container">
+<div class="flex items-center p-md gap-4 relative z-10 transition-transform duration-300">
+<div class="w-14 h-14 rounded-22px overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a diverse industrial worker wearing a clean navy blue uniform. The setting is a brightly lit, high-end automated manufacturing floor with soft focus on robotic arms in the background. The aesthetic is clean, professional, and reflects a modern blue-collar corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvVMzF1_GWIepNYQVnqRr4aHuwHFq2vN7L7IOtg_URyZtV2y3q2gXbAL_Y2jD8NFzJ6DqTJmgBpb0775uYECVR-TK0vLJvFAR5fBf5C_FwRRscnX8c9SrsH3BmkKW3VVIyuF9LLHSkK_xejTyyZexWwlwUIV_tbyBJfeq5jPz1KSQuz6JrsDUPa2eEn50Td2fF3IQ2v9vC2oIu04bBa9ckJM9_Fm5ZQc0PMvyKso7yfSo71pr5i8SfnSNw3h26CPsS0mNv0MNuxaJL"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-title-lg text-body-lg font-bold text-on-surface">Alexander Vance</h3>
+<p class="text-label-md font-label-md text-outline uppercase tracking-wider">ID: #AI-9021</p>
+<span class="inline-block mt-1 text-label-md font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded-full">Engineering</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="flex items-center gap-1 text-secondary text-label-md font-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Active
+                        </span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+<!-- Action Layer (Visible on interaction/swipe simulation) -->
+<div class="absolute inset-y-0 right-0 w-24 bg-error flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">delete</span>
+</div>
+</div>
+<!-- Worker Card 2 -->
+<div class="group relative overflow-hidden glass-card rounded-22px">
+<div class="flex items-center p-md gap-4">
+<div class="w-14 h-14 rounded-22px overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Professional studio portrait of a woman in a business casual outfit, representing an operations lead. Her expression is focused and calm. The lighting uses soft key light with a cool ambient fill, emphasizing the premium and technical nature of the enterprise software environment. Clean, minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPqoA8gbVwQ5WyKK7Gi8DmzN9RE8JjaIA2eJKq8dd1lQr8gIaEIh88ZMy21dSW4bolnc6RiQbyGxwVBuZkhdKU6gofEcmDc9WaRpwNrD72gxfgzZQDYZn0WJq9k71AcAQFlaxKT2xuHH-IAZOzLmMyRQTHDAYMevjCA_ISXbSK9P9cPm-xo7J6tWwwRChWmz2o20_vi-6TfXx5MUDKd0qQQZum2AdDEiUF3DNwVQF4zhbEo9NofNv1oE3tEx2iN8BKEdkZ7ab-QXHV"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-title-lg text-body-lg font-bold text-on-surface">Elena Rodriguez</h3>
+<p class="text-label-md font-label-md text-outline uppercase tracking-wider">ID: #AI-4432</p>
+<span class="inline-block mt-1 text-label-md font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded-full">Operations</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="flex items-center gap-1 text-secondary text-label-md font-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Active
+                        </span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Worker Card 3 (Inactive State) -->
+<div class="group relative overflow-hidden glass-card rounded-22px opacity-75">
+<div class="flex items-center p-md gap-4">
+<div class="w-14 h-14 rounded-22px overflow-hidden shadow-sm grayscale">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male professional in a modern workspace. The photo has a soft, muted color palette with significant white space around the subject. The style is contemporary and high-end, fitting for a corporate administrative management application. Natural light coming from a large window." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhJWX2oOpbpTkRrNUNVSAmaJeXXltq7Dmmu0YcuzdDDq2eWNUGDJF-6BgUrkSlNj_jIqzDyP3RYkn4QIbF5U3mI_DMXJJ_kxI0q12Zq0DFKslTHxR7xXXl01maKYZaasWeSA13frD-HlF2V4P3wbAVT9t-G957s4WZHOby-saTDvlJdD14aaZtqhD299nQCztg3AeAoADrTRr_fb93NRn8Uvsr9vs64obPVSVaAnUqqfPW1GbMinK5ZEbHvz6D-57RLxrrYtOAdLlE"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-title-lg text-body-lg font-bold text-on-surface">Marcus Sterling</h3>
+<p class="text-label-md font-label-md text-outline uppercase tracking-wider">ID: #AI-7781</p>
+<span class="inline-block mt-1 text-label-md font-label-md text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full">Logistics</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="flex items-center gap-1 text-outline text-label-md font-label-md">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                            Inactive
+                        </span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Worker Card 4 -->
+<div class="group relative overflow-hidden glass-card rounded-22px">
+<div class="flex items-center p-md gap-4">
+<div class="w-14 h-14 rounded-22px overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Cinematic portrait of a young male software engineer in a high-tech lab. Deep blue and teal lighting creates a futuristic, high-stakes enterprise atmosphere. Geometric digital patterns are subtly reflected in the glass behind him. The aesthetic is extremely polished and premium, emphasizing cutting-edge AI workforce management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyPYIIHG3lA9tf1mBBwe5BcO4S_po7lS4OYw1P24Apczatc8G1c3U6pG7E2t0tWespp-qHTTnCB0EN-XN9O1hHCL-4oIEfWPIx2LULbDEG7lLXqMFNdqOrPyk9HF4RLYDKhOAYm6-ho0aajYk-dpyKdPWp6ey1c1s9JpzVHRBds0ObS3nzqnlcCxp_YvdzjW-SlbCK0H-1X5WrIST8NXnhDXSTOS8TNyqAkdJqXW85pBA2qiW-nmWZk1wamm5VUlqHk1zBCHLtx_he"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-title-lg text-body-lg font-bold text-on-surface">Tobias Thorne</h3>
+<p class="text-label-md font-label-md text-outline uppercase tracking-wider">ID: #AI-2119</p>
+<span class="inline-block mt-1 text-label-md font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded-full">Engineering</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="flex items-center gap-1 text-secondary text-label-md font-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Active
+                        </span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Worker Card 5 -->
+<div class="group relative overflow-hidden glass-card rounded-22px">
+<div class="flex items-center p-md gap-4">
+<div class="w-14 h-14 rounded-22px overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="High-resolution corporate portrait of a female executive with a friendly yet professional demeanor. The background is a clean white minimalist studio with soft, diffused lighting. The image style is crisp and clear, optimized for a modern enterprise dashboard environment where clarity and human connection are key." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzEU_WiSrbTAebINkhr6UlJ9Qh0jc4h_PaT-WKQSmgN0wl--iCmQgcJfq9D5_DqsbHBbbnvS49iTgs6v2HasYWVwKkzdOIBgLZpN3cQY-5Eq7Vhp4bUnfGoOXPeVTnlrg2QdL_HXJc8n_XLWBjh8mHIItTtzQ3uAazSastIUrpfUMCoa8prLTzJCzXJxZtefoYAEMZfX-OraSIYTayiSOPDKRS9aHJsXHqjQ0QJ96xKkZJzD7KJuoXmxAN_6hEGMI7E8m4XVxCNXFn"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-title-lg text-body-lg font-bold text-on-surface">Sarah Jenkins</h3>
+<p class="text-label-md font-label-md text-outline uppercase tracking-wider">ID: #AI-5540</p>
+<span class="inline-block mt-1 text-label-md font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded-full">Marketing</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="flex items-center gap-1 text-secondary text-label-md font-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Active
+                        </span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-margin-mobile w-16 h-16 bg-primary text-white rounded-full shadow-lg flex items-center justify-center z-40 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 dark:bg-on-surface/20 backdrop-blur-2xl rounded-t-xl border-t border-white/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/40 dark:bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-all duration-300 active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Workers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">drafts</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction Logic
+        document.querySelectorAll('.swipe-container').forEach(card => {
+            let startX;
+            card.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+            card.addEventListener('touchmove', (e) => {
+                const currentX = e.touches[0].clientX;
+                const diff = startX - currentX;
+                if (diff > 50) {
+                    card.querySelector('.relative.z-10').style.transform = 'translateX(-80px)';
+                } else if (diff < -50) {
+                    card.querySelector('.relative.z-10').style.transform = 'translateX(0)';
+                }
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>
