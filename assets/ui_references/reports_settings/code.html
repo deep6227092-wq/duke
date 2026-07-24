@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Worker AI - Advanced Reports &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#d3e4fe",
+                    "outline": "#737686",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#943700",
+                    "on-secondary-container": "#006f64",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-tint": "#0053db",
+                    "primary-container": "#2563eb",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-container": "#6df5e1",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary": "#004ac6",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-container": "#bc4800",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed-variant": "#005048"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        .dark .glass-card {
+            background: rgba(11, 28, 48, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-nav-pill {
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 9999px;
+            padding: 4px 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile h-16 w-full sticky top-0 z-50 bg-surface/80 dark:bg-on-surface/10 backdrop-blur-xl border-b border-outline-variant/20 dark:border-outline/10 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate administrator, looking directly at the camera with a confident expression. The lighting is soft and professional, against a clean, blurred office background. The aesthetic is high-end corporate with a focus on leadership and technical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsh5BdCRZ_KvRACP8PW3eUIDopF-eVTeEsLwaXN-nSlCvvHoJvj_nt79i1hj7U1sqf6TGzEyyz7tK8LBaCzuAbMkhMOso6PRyaIsllsdE-BVICtUt6LW2DFNlRzpj-nloUDNpOhFulao0OyFLXDkG2Lk5vrwu6BTMdvjla5rK3S-7dcp9T7AFLhLtEsxfntyEX8gT3fJHR-lszOA-a9durktt2GKZTnEDACnWbkJXIEdTLodJ6EDVx9cTcmH4nFMKUE8yAkto3By9h"/>
+</div>
+<h1 class="font-display-lg text-title-lg font-bold tracking-tight text-primary">Worker AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop py-lg max-w-7xl mx-auto space-y-xl">
+<!-- Hero Section -->
+<section>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Reports &amp; Infrastructure</h2>
+<p class="text-on-surface-variant font-body-lg">Manage enterprise workforce data and system security configurations.</p>
+</section>
+<!-- Reporting Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Attendance Report -->
+<div class="glass-card rounded-[22px] p-lg flex flex-col justify-between group hover:shadow-xl transition-all duration-300">
+<div>
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-md group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<h3 class="font-title-lg text-on-surface mb-sm">Attendance Report</h3>
+<p class="text-on-surface-variant text-body-md mb-lg">Comprehensive daily and monthly presence analysis with anomaly detection.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+                    </button>
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">table_chart</span> Excel
+                    </button>
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">csv</span> CSV
+                    </button>
+</div>
+</div>
+<!-- Salary Report -->
+<div class="glass-card rounded-[22px] p-lg flex flex-col justify-between group hover:shadow-xl transition-all duration-300">
+<div>
+<div class="w-12 h-12 bg-secondary-container/20 rounded-xl flex items-center justify-center mb-md group-hover:bg-secondary-container/40 transition-colors">
+<span class="material-symbols-outlined text-secondary">payments</span>
+</div>
+<h3 class="font-title-lg text-on-surface mb-sm">Salary Report</h3>
+<p class="text-on-surface-variant text-body-md mb-lg">Detailed payroll breakdown including taxes, bonuses, and regional adjustments.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+                    </button>
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">table_chart</span> Excel
+                    </button>
+</div>
+</div>
+<!-- Leave Analysis -->
+<div class="glass-card rounded-[22px] p-lg flex flex-col justify-between group hover:shadow-xl transition-all duration-300">
+<div>
+<div class="w-12 h-12 bg-tertiary-fixed-dim/20 rounded-xl flex items-center justify-center mb-md group-hover:bg-tertiary-fixed-dim/40 transition-colors">
+<span class="material-symbols-outlined text-tertiary">calendar_month</span>
+</div>
+<h3 class="font-title-lg text-on-surface mb-sm">Leave Analysis</h3>
+<p class="text-on-surface-variant text-body-md mb-lg">Visual trends for time-off requests and vacation balance forecasting.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+                    </button>
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-primary rounded-full text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">csv</span> CSV
+                    </button>
+</div>
+</div>
+</section>
+<!-- Settings & Security Configuration -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Global Settings -->
+<div class="glass-card rounded-[22px] p-lg">
+<div class="flex items-center gap-2 mb-lg">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h3 class="font-title-lg text-on-surface">Global Settings</h3>
+</div>
+<div class="space-y-md">
+<!-- Business Name -->
+<div class="space-y-xs">
+<label class="text-label-md text-on-surface-variant uppercase">Business Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 text-on-surface font-body-lg" type="text" value="Quantum Logistics Corp"/>
+</div>
+<!-- Logo Placeholder -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary/5 border border-dashed border-primary/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary/60">add_a_photo</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Organization Logo</p>
+<p class="text-[12px] text-on-surface-variant">Recommended 512x512 PNG/SVG</p>
+</div>
+</div>
+<button class="text-primary font-label-md px-4 py-2 hover:bg-primary/5 rounded-lg transition-colors">UPLOAD</button>
+</div>
+<!-- Theme & Language Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md pt-2">
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">contrast</span>
+<span class="font-body-md text-on-surface">Dark Mode</span>
+</div>
+<button class="w-12 h-6 bg-outline-variant/30 rounded-full relative transition-colors duration-300" id="themeToggle">
+<span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 transform translate-x-0" id="toggleThumb"></span>
+</button>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+<span class="font-body-md text-on-surface">Language</span>
+</div>
+<select class="bg-transparent border-none text-primary font-label-md focus:ring-0 p-0 pr-6 text-right">
+<option>English (US)</option>
+<option>Spanish</option>
+<option>German</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Security & Backup -->
+<div class="space-y-lg">
+<!-- Security Card -->
+<div class="glass-card rounded-[22px] p-lg">
+<div class="flex items-center gap-2 mb-lg">
+<span class="material-symbols-outlined text-error">security</span>
+<h3 class="font-title-lg text-on-surface">Security Enforcement</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">lock_person</span>
+<div>
+<p class="font-body-md font-semibold text-on-surface">App Lock</p>
+<p class="text-[12px] text-on-surface-variant">Require PIN on launch</p>
+</div>
+</div>
+<input checked="" class="w-10 h-5 rounded-full text-primary focus:ring-0" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">fingerprint</span>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Biometric Authentication</p>
+<p class="text-[12px] text-on-surface-variant">Fingerprint or Face ID</p>
+</div>
+</div>
+<button class="text-primary font-label-md hover:bg-primary/5 px-4 py-2 rounded-lg transition-colors">SETUP</button>
+</div>
+</div>
+</div>
+<!-- Backup & Restore -->
+<div class="glass-card rounded-[22px] p-lg">
+<div class="flex items-center gap-2 mb-lg">
+<span class="material-symbols-outlined text-secondary">cloud_sync</span>
+<h3 class="font-title-lg text-on-surface">Data Continuity</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<button class="flex flex-col items-center justify-center gap-2 p-6 bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-all border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">smartphone</span>
+<span class="font-label-md text-on-surface">Local Backup</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-6 bg-primary/5 rounded-xl hover:bg-primary/10 transition-all border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[32px]">add_to_drive</span>
+<span class="font-label-md text-primary">Google Drive</span>
+</button>
+</div>
+<div class="mt-4 p-3 bg-secondary-container/10 border border-secondary-container/20 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">info</span>
+<p class="text-[12px] text-on-secondary-container">Last backup performed today at 04:22 AM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="pt-xl pb-lg flex flex-col items-center justify-center opacity-60">
+<p class="text-label-md text-on-surface-variant">Version 4.2.0-stable</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="w-6 h-6">
+<img class="w-full h-full object-contain" data-alt="A minimalist tech logo icon representing a futuristic robot head composed of clean, glowing blue geometric lines. The logo conveys precision, artificial intelligence, and sophisticated software engineering. It is set against a clean white background consistent with a high-end enterprise software brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHE8ILwz4hoUKqghMNADzD2Y_lN3btLIo1r6cklFyu9wVHHlvaC0AZF73S1jbt_zUDgjBJdWtIEhsxuiR094Kg-L9LTrZ_NlESOWW6Ww64gYeYgsnLhwhElgbeNE_aaL2F88LtD-wRCHA9eutQpuWVLcSFh7G9BYsgziBhUR4RZ5BmH8vXuF8dcaVu36Zzh-HSnKnO3vl-PpndVoSD-KCKbM9ChUa-n6TDFnxw1ELuVi5kb9-bSYIBWN9fkVpbdhj4ELTg4qNA_xa1"/>
+</div>
+<p class="text-label-md font-bold text-on-surface">Powered by Worker AI</p>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 dark:bg-on-surface/20 backdrop-blur-2xl border-t border-white/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Workers</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200">
+<span class="material-symbols-outlined">drafts</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:opacity-80 active:scale-90 duration-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payroll</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container/40 dark:bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-all duration-300 active:scale-90">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</nav>
+<script>
+        const themeToggle = document.getElementById('themeToggle');
+        const toggleThumb = document.getElementById('toggleThumb');
+        const htmlElement = document.documentElement;
+
+        let isDarkMode = false;
+
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                htmlElement.classList.add('dark');
+                themeToggle.classList.add('bg-primary');
+                themeToggle.classList.remove('bg-outline-variant/30');
+                toggleThumb.classList.add('translate-x-6');
+            } else {
+                htmlElement.classList.remove('dark');
+                themeToggle.classList.remove('bg-primary');
+                themeToggle.classList.add('bg-outline-variant/30');
+                toggleThumb.classList.remove('translate-x-6');
+            }
+        });
+
+        // Simple button active state feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>
